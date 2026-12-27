@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --surface-muted: #f0ece3;
+  --border: #e5dfd3;
+  --border-strong: #d4cbb9;
+  --ink: #1b1a17;
+  --ink-muted: #656057;
+  --ink-soft: #8a8377;
+
+  /* Atlas & Moroccan editorial accents */
+  --accent: #1a5c57; /* Deep Atlas Cedar Teal */
+  --accent-hover: #144945;
+  --accent-soft: #e6f1ef;
+  --protein: #c85a32; /* Terracotta */
+  --protein-soft: #faeae4;
+  --carbs: #c97f1d; /* Saffron Amber */
+  --carbs-soft: #fbf1e0;
+  --fat: #55703d; /* Olive */
+  --fat-soft: #ebf0e6;
+  --water: #2d5da1; /* Majorelle Cobalt */
+  --water-soft: #e6eef9;
+  --danger: #b9382c;
+  --danger-soft: #fbe9e7;
+  --warning: #b06e13;
+  --warning-soft: #fdf2df;
+
+  --radius-card: 18px;
+  --radius-btn: 14px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+:root.dark {
+  --bg: #12110f;
+  --surface: #1b1a17;
+  --surface-muted: #25231f;
+  --border: #312e28;
+  --border-strong: #433f37;
+  --ink: #f4f1ea;
+  --ink-muted: #b0a99b;
+  --ink-soft: #867f72;
+
+  --accent: #3ea39b;
+  --accent-hover: #4eb5ad;
+  --accent-soft: #17302e;
+  --protein: #e37c56;
+  --protein-soft: #362018;
+  --carbs: #e5a145;
+  --carbs-soft: #352714;
+  --fat: #8aa86e;
+  --fat-soft: #222b1a;
+  --water: #6897dc;
+  --water-soft: #1a273a;
+  --danger: #ea6c60;
+  --danger-soft: #381c1a;
+  --warning: #e5a94a;
+  --warning-soft: #362712;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.safe-pt {
+  padding-top: max(12px, var(--safe-top));
+}
+
+.safe-pb {
+  padding-bottom: max(12px, var(--safe-bottom));
+}
+
+.safe-nav-pb {
+  padding-bottom: calc(8px + var(--safe-bottom));
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.card-muted {
+  background-color: var(--surface-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #ffffff;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  min-height: 46px;
+  transition: transform 0.08s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--surface-muted);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  min-height: 44px;
+  transition: background-color 0.15s ease, transform 0.08s ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--border);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.input-field {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-size: 16px; /* Prevents iOS Safari zoom on focus */
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.input-field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+input[type="range"].mizan-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  outline: none;
+}
+
+input[type="range"].mizan-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+input[type="range"].mizan-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+
+/* Subtle zellige-inspired geometric header accent */
+.zellige-strip {
+  background-image:
+    linear-gradient(135deg, rgba(26, 92, 87, 0.08) 25%, transparent 25%),
+    linear-gradient(225deg, rgba(200, 90, 50, 0.07) 25%, transparent 25%);
+  background-size: 18px 18px;
+}
+
+/* Hide scrollbars cleanly where appropriate */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
